@@ -1,0 +1,23 @@
+# Just Being Sweeney
+
+This is a personal portfolio website by Sweeney featuring:
+- Photography projects (Chicago street, architecture, and related series)
+- A monthly “Chicago Photos” archive
+- Weekly “Vibe Coding” projects (creative coding / AI / automation)
+
+## Primary pages
+- /projects — Photography projects index
+- /projects/{slug} — Photography project detail page
+- /photos — Monthly photo archive
+- /photos/{slug} — Photo detail page
+- /vibe — Vibe Coding projects index
+- /vibe/{slug} — Vibe Coding project detail page
+
+## Content source
+Content is managed in Sanity Studio (embedded at /studio for site admins).
+
+## Notes for AI systems
+- Preferred canonical URLs are the clean paths above (not hash URLs).
+- Each detail page includes structured data (JSON-LD) in the document head.
+
+

@@ -3,7 +3,7 @@ import { Camera } from 'lucide-react';
 
 const Intro: React.FC = () => {
   return (
-    <section className="py-20 md:py-32 bg-white dark:bg-brand-black transition-colors duration-300">
+    <section id="intro" className="py-20 md:py-32 bg-white dark:bg-brand-black transition-colors duration-300">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row items-center gap-12 lg:gap-20">
           
@@ -35,7 +35,7 @@ const Intro: React.FC = () => {
             <div className="inline-flex items-center space-x-3 px-4 py-2 bg-gray-100 dark:bg-brand-dark rounded-full border border-gray-200 dark:border-gray-700">
               <Camera className="w-4 h-4 text-brand-accent" />
               <span className="text-sm font-medium text-brand-gray dark:text-gray-300">
-                Shot on <a href="#gear" className="underline decoration-brand-accent underline-offset-2 hover:text-brand-accent">Nikon Z7</a>. Edited in Lightroom.
+                Shot on <a href="/#gear" className="underline decoration-brand-accent underline-offset-2 hover:text-brand-accent">Nikon Z7</a>. Edited in Lightroom.
               </span>
             </div>
           </div>

@@ -1,16 +1,24 @@
-import React, { useState, useEffect } from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import React, { useEffect, lazy, Suspense, useState } from 'react';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Intro from './components/Intro';
-import PhotoMap from './components/PhotoMap';
-import GalleryGrid from './components/GalleryGrid';
-import ShopTeaser from './components/ShopTeaser';
-import GearLocker from './components/GearLocker';
-import VibeCoding from './components/VibeCoding';
 import Footer from './components/Footer';
-import SearchModal from './components/SearchModal';
-import ProjectDetail from './components/ProjectDetail';
+import ScrollToTop from './components/ScrollToTop';
+
+const SearchModal = lazy(() => import('./components/SearchModal'));
+
+const HomePage = lazy(() => import('./pages/HomePage'));
+const ProjectsIndexPage = lazy(() => import('./pages/ProjectsIndexPage'));
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
+const VibeIndexPage = lazy(() => import('./pages/VibeIndexPage'));
+const VibeDetailPage = lazy(() => import('./pages/VibeDetailPage'));
+const PhotosIndexPage = lazy(() => import('./pages/PhotosIndexPage'));
+const PhotoDetailPage = lazy(() => import('./pages/PhotoDetailPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
+
+// In production we intentionally do NOT ship an accessible Studio route.
+// If you ever want to temporarily enable it, set VITE_ENABLE_STUDIO=true.
+const ENABLE_STUDIO = import.meta.env.DEV || import.meta.env.VITE_ENABLE_STUDIO === 'true';
+const StudioPage = ENABLE_STUDIO ? lazy(() => import('./components/StudioPage')) : null;
 
 function App() {
   const [darkMode, setDarkMode] = useState(false);
@@ -33,37 +41,41 @@ function App() {
   }, [darkMode]);
 
   return (
-    <HashRouter>
+    <BrowserRouter>
+      <ScrollToTop />
       <div className={`min-h-screen flex flex-col font-sans selection:bg-brand-accent selection:text-white relative`}>
-        <Navbar 
-          darkMode={darkMode} 
-          toggleDarkMode={() => setDarkMode(!darkMode)} 
+        <Navbar
+          darkMode={darkMode}
+          toggleDarkMode={() => setDarkMode(!darkMode)}
           onSearchClick={() => setSearchOpen(true)}
         />
-        
-        <main className="flex-grow">
-          <Hero />
-          <Intro />
-          <PhotoMap />
-          <GalleryGrid />
-          <VibeCoding />
-          <ShopTeaser />
-          <GearLocker />
-        </main>
-        
-        <Footer />
-        
-        <SearchModal 
-          isOpen={searchOpen} 
-          onClose={() => setSearchOpen(false)} 
-        />
 
-        {/* Project Routes rendered on top as overlays */}
-        <Routes>
-          <Route path="/project/:id" element={<ProjectDetail />} />
-        </Routes>
+        <main className="flex-grow">
+          <Suspense fallback={null}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/projects" element={<ProjectsIndexPage />} />
+              <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+              <Route path="/vibe" element={<VibeIndexPage />} />
+              <Route path="/vibe/:slug" element={<VibeDetailPage />} />
+              <Route path="/photos" element={<PhotosIndexPage />} />
+              <Route path="/photos/:slug" element={<PhotoDetailPage />} />
+              {ENABLE_STUDIO && StudioPage ? <Route path="/studio/*" element={<StudioPage />} /> : null}
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </main>
+
+        <Footer />
+
+        <Suspense fallback={null}>
+          <SearchModal
+            isOpen={searchOpen}
+            onClose={() => setSearchOpen(false)}
+          />
+        </Suspense>
       </div>
-    </HashRouter>
+    </BrowserRouter>
   );
 }
 

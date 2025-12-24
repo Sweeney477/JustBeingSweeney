@@ -5,26 +5,10 @@ import { NavItem, PhotoLocation, Project, GearItem, CodingProject } from './type
 export const APP_NAME = "Just Being Sweeney";
 
 export const NAV_ITEMS: NavItem[] = [
-  {
-    label: "Galleries",
-    children: [
-      { label: "Architecture", href: "#architecture" },
-      { label: "Street", href: "#street" },
-      { label: "Nature", href: "#nature" },
-      { label: "Black & White", href: "#bw" },
-    ]
-  },
-  {
-    label: "Projects",
-    children: [
-      { label: "The June Project", href: "#june-project" },
-      { label: "365 Days", href: "#365" },
-      { label: "City Series", href: "#city" },
-      { label: "Vibe Coding", href: "#vibe-coding" },
-    ]
-  },
-  { label: "Journal", href: "#journal" },
-  { label: "Shop", href: "#shop" },
+  { label: "Photography", href: "/projects" },
+  { label: "Photos", href: "/photos" },
+  { label: "Vibe Coding", href: "/vibe" },
+  { label: "Map", href: "/#map" },
 ];
 
 export const HERO_IMAGES = [

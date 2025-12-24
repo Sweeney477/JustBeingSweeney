@@ -42,10 +42,10 @@ const Hero: React.FC = () => {
           transition={{ duration: 0.5, delay: 0.4 }}
         >
           <a 
-            href="#galleries" 
+            href="/projects" 
             className="inline-block px-8 py-4 border border-white text-white font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-all duration-300"
           >
-            Explore the Galleries
+            Explore the Projects
           </a>
         </motion.div>
       </div>

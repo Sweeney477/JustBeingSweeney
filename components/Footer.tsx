@@ -42,18 +42,18 @@ const Footer: React.FC = () => {
           <div>
             <h5 className="font-bold uppercase tracking-widest text-xs text-gray-400 mb-6">Explore</h5>
             <ul className="space-y-3 text-sm text-gray-300">
-              <li><a href="#" className="hover:text-white">Galleries</a></li>
-              <li><a href="#" className="hover:text-white">The June Project</a></li>
-              <li><a href="#" className="hover:text-white">Interactive Map</a></li>
-              <li><a href="#" className="hover:text-white">Shop Prints</a></li>
+              <li><a href="/projects" className="hover:text-white">Photography Projects</a></li>
+              <li><a href="/photos" className="hover:text-white">Chicago Photos</a></li>
+              <li><a href="/vibe" className="hover:text-white">Vibe Coding</a></li>
+              <li><a href="/#map" className="hover:text-white">Interactive Map</a></li>
             </ul>
           </div>
 
           <div>
             <h5 className="font-bold uppercase tracking-widest text-xs text-gray-400 mb-6">Information</h5>
             <ul className="space-y-3 text-sm text-gray-300">
-              <li><a href="#" className="hover:text-white">About Me</a></li>
-              <li><a href="#" className="hover:text-white">My Gear</a></li>
+              <li><a href="/#intro" className="hover:text-white">About</a></li>
+              <li><a href="/#gear" className="hover:text-white">My Gear</a></li>
               <li><a href="#" className="hover:text-white">FAQ</a></li>
               <li><a href="#" className="hover:text-white">Contact</a></li>
             </ul>

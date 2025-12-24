@@ -5,16 +5,20 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/generate-sitemap.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "lucide-react": "^0.554.0",
-    "framer-motion": "^12.23.24",
-    "react-router-dom": "^7.9.6",
     "@google/genai": "^1.30.0",
+    "@sanity/client": "^7.13.2",
+    "@sanity/image-url": "^2.0.2",
+    "framer-motion": "^12.23.24",
+    "lucide-react": "^0.554.0",
+    "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react": "^19.2.0"
+    "react-router-dom": "^7.9.6",
+    "sanity": "^5.0.1"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

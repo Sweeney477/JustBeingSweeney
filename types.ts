@@ -32,16 +32,28 @@ export interface CodingProject {
   id: string;
   title: string;
   description: string;
+  excerpt?: string;
   tags: string[];
   imageUrl: string;
+  publishedAt?: string;
   demoUrl?: string;
   repoUrl?: string;
+  body?: any[];
 }
 
 export interface GearItem {
   name: string;
   type: string;
-  icon: React.ReactNode;
+  icon?: React.ReactNode;
+  iconName?: string;
+  imageUrl: string;
+}
+
+export interface Photo {
+  id: string;
+  title: string;
+  caption?: string;
+  publishedAt?: string;
   imageUrl: string;
 }
 

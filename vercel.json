@@ -1,0 +1,9 @@
+{
+  "routes": [
+    { "src": "/studio(/.*)?", "status": 404 },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
+
+

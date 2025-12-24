@@ -1,10 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { FEATURED_PROJECTS } from '../constants';
 import { Project } from '../types';
 
-const GalleryGrid: React.FC = () => {
+interface GalleryGridProps {
+  projects: Project[];
+}
+
+const GalleryGrid: React.FC<GalleryGridProps> = ({ projects }) => {
   return (
     <section id="galleries" className="py-20 bg-white dark:bg-brand-black transition-colors duration-300">
       <div className="container mx-auto px-6">
@@ -12,19 +15,19 @@ const GalleryGrid: React.FC = () => {
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-brand-black dark:text-white">
             Featured Collections
           </h2>
-          <a href="#all-projects" className="hidden md:inline-block text-sm font-bold uppercase tracking-widest text-brand-gray dark:text-gray-400 hover:text-brand-accent transition-colors">
+          <Link to="/projects" className="hidden md:inline-block text-sm font-bold uppercase tracking-widest text-brand-gray dark:text-gray-400 hover:text-brand-accent transition-colors">
             View All Projects
-          </a>
+          </Link>
         </div>
 
         {/* CSS Grid / Masonry-ish Layout */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[300px]">
-          {FEATURED_PROJECTS.map((project, index) => (
+          {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
-          
+
           {/* Print Shop CTA Tile */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -41,12 +44,12 @@ const GalleryGrid: React.FC = () => {
             </span>
           </motion.div>
         </div>
-        
-         <div className="mt-8 text-center md:hidden">
-            <a href="#all-projects" className="text-sm font-bold uppercase tracking-widest text-brand-gray dark:text-gray-400 hover:text-brand-accent transition-colors">
-                View All Projects
-            </a>
-         </div>
+
+        <div className="mt-8 text-center md:hidden">
+          <Link to="/projects" className="text-sm font-bold uppercase tracking-widest text-brand-gray dark:text-gray-400 hover:text-brand-accent transition-colors">
+            View All Projects
+          </Link>
+        </div>
       </div>
     </section>
   );
@@ -59,26 +62,26 @@ interface ProjectCardProps {
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
   // Determine span based on size prop for masonry effect
-  const spanClass = 
-    project.size === 'large' ? 'md:col-span-2 md:row-span-2' : 
-    project.size === 'tall' ? 'md:row-span-2' : 
-    '';
+  const spanClass =
+    project.size === 'large' ? 'md:col-span-2 md:row-span-2' :
+      project.size === 'tall' ? 'md:row-span-2' :
+        '';
 
   return (
-    <motion.div 
+    <motion.div
       className={`relative group overflow-hidden block bg-gray-200 dark:bg-gray-800 ${spanClass}`}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ delay: index * 0.1 }}
     >
-      <Link to={`/project/${project.id}`} className="block w-full h-full relative">
-        <img 
-          src={project.imageUrl} 
-          alt={`Cover for ${project.title}`} 
+      <Link to={`/projects/${project.id}`} className="block w-full h-full relative">
+        <img
+          src={project.imageUrl}
+          alt={`Cover for ${project.title}`}
           className="w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-105 filter grayscale group-hover:grayscale-0"
         />
-        
+
         {/* Overlay with Gradient */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out flex flex-col justify-end p-8">
           <span className="text-brand-accent text-xs font-bold uppercase tracking-widest mb-2 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-out">
