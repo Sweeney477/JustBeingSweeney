@@ -90,4 +90,42 @@ export const photo = defineType({
     ],
 });
 
-export const schemaTypes = [project, location, gearItem, codingProject, photo];
+export const hero = defineType({
+    name: 'hero',
+    title: 'Hero Section',
+    type: 'document',
+    fields: [
+        defineField({ name: 'title', title: 'Title', type: 'string' }),
+        defineField({ name: 'subtitle', title: 'Subtitle', type: 'text' }),
+        defineField({ name: 'backgroundImage', title: 'Background Image', type: 'image', options: { hotspot: true } }),
+        defineField({ name: 'ctaText', title: 'CTA Button Text', type: 'string' }),
+        defineField({ name: 'ctaLink', title: 'CTA Button Link', type: 'string' }),
+    ],
+});
+
+export const intro = defineType({
+    name: 'intro',
+    title: 'Intro Section',
+    type: 'document',
+    fields: [
+        defineField({ name: 'title', title: 'Title', type: 'string' }),
+        defineField({ name: 'body', title: 'Body Text', type: 'array', of: [{ type: 'block' }] }),
+        defineField({ name: 'portraitImage', title: 'Portrait Image', type: 'image', options: { hotspot: true } }),
+        defineField({ name: 'gearText', title: 'Gear Text (e.g. Shot on Nikon Z7)', type: 'string' }),
+    ],
+});
+
+export const shopItem = defineType({
+    name: 'shopItem',
+    title: 'Shop Item',
+    type: 'document',
+    fields: [
+        defineField({ name: 'title', title: 'Title', type: 'string' }),
+        defineField({ name: 'description', title: 'Description', type: 'string' }),
+        defineField({ name: 'price', title: 'Price', type: 'string' }),
+        defineField({ name: 'image', title: 'Image', type: 'image' }),
+        defineField({ name: 'isLimited', title: 'Limited Edition', type: 'boolean' }),
+    ],
+});
+
+export const schemaTypes = [project, location, gearItem, codingProject, photo, hero, intro, shopItem];

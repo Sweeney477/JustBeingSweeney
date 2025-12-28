@@ -4,21 +4,27 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "postinstall": "node scripts/patch-sanity-autoupdates.mjs",
     "dev": "vite",
     "prebuild": "node scripts/generate-sitemap.mjs",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "studio": "SANITY_STUDIO_BASEPATH=/ sanity dev",
+    "studio:build": "SANITY_STUDIO_BASEPATH=/ sanity build",
+    "studio:deploy": "SANITY_STUDIO_BASEPATH=/ sanity deploy"
   },
   "dependencies": {
     "@google/genai": "^1.30.0",
     "@sanity/client": "^7.13.2",
     "@sanity/image-url": "^2.0.2",
+    "@sanity/vision": "^5.1.0",
     "framer-motion": "^12.23.24",
     "lucide-react": "^0.554.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.9.6",
-    "sanity": "^5.0.1"
+    "sanity": "^5.1.0",
+    "styled-components": "^6.1.19"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

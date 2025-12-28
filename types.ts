@@ -61,3 +61,27 @@ export interface SearchResult {
   text: string;
   relatedLinks: { title: string; url: string }[];
 }
+
+export interface HeroData {
+  title: string;
+  subtitle: string;
+  imageUrl: string;
+  ctaText?: string;
+  ctaLink?: string;
+}
+
+export interface IntroData {
+  title: string;
+  body: any[];
+  imageUrl: string;
+  gearText?: string;
+}
+
+export interface ShopItem {
+  _id: string;
+  title: string;
+  description: string;
+  price: string;
+  imageUrl: string;
+  isLimited?: boolean;
+}

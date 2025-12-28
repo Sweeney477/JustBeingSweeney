@@ -10,7 +10,11 @@ const PhotoDetailPage: React.FC = () => {
 
   useEffect(() => {
     if (!slug) return;
-    client.fetch(queries.photoBySlug, { slug }).then(setPhoto).catch(() => setPhoto(null));
+    client.fetch(queries.photoBySlug, { slug }).then((result) => {
+      setPhoto(result);
+    }).catch((err) => {
+      setPhoto(null);
+    });
   }, [slug]);
 
   const title = photo ? `${photo.title} | Chicago Photos` : 'Photo | Chicago Photos';

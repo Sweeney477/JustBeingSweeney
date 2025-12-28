@@ -12,7 +12,7 @@ import { useSanityData } from '../services/useSanityData';
 import { FEATURED_PROJECTS, MAP_LOCATIONS, GEAR_LIST, VIBE_CODING_PROJECTS } from '../constants';
 
 const HomePage: React.FC = () => {
-  const { projects, locations, gear, vibeCoding } = useSanityData();
+  const { projects, locations, gear, vibeCoding, hero, intro, shopItems } = useSanityData();
 
   return (
     <>
@@ -37,12 +37,12 @@ const HomePage: React.FC = () => {
         ]}
       />
 
-      <Hero />
-      <Intro />
+      <Hero data={hero} />
+      <Intro data={intro} />
       <PhotoMap locations={locations.length > 0 ? locations : MAP_LOCATIONS} />
       <GalleryGrid projects={projects.length > 0 ? projects : FEATURED_PROJECTS} />
       <VibeCoding projects={vibeCoding.length > 0 ? vibeCoding : VIBE_CODING_PROJECTS} />
-      <ShopTeaser />
+      <ShopTeaser items={shopItems} />
       <GearLocker gearList={gear.length > 0 ? gear : GEAR_LIST} />
     </>
   );
