@@ -1,5 +1,7 @@
 {
   "routes": [
+    { "src": "/goal", "dest": "https://2026-sweeney-goal-tracker.vercel.app/goal" },
+    { "src": "/goal/(.*)", "dest": "https://2026-sweeney-goal-tracker.vercel.app/goal/$1" },
     { "src": "/studio(/.*)?", "status": 404 },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
